@@ -1,0 +1,17 @@
+KidGuard Voice — Android APK Build Guide
+=========================================
+
+To build the installable APK (`kidguard-voice.apk`) from the native Kotlin + Jetpack Compose project:
+
+1. From the repository root, build via Gradle wrapper (requires JDK 17 + Android SDK):
+   cd android && ./gradlew assembleDebug
+   (Or open `android/` in Android Studio -> Build -> Build APK(s))
+   Versions: minSdk 26, targetSdk 34, compileSdk 34, AGP 8.5.2, Kotlin 2.0.20, Gradle 8.7.
+
+2. Verify the generated APK has a valid ZIP header:
+   ./scripts/check-apk.sh android/app/build/outputs/apk/debug/app-debug.apk
+
+3. Copy the real built binary to `downloads/kidguard-voice.apk`:
+   cp android/app/build/outputs/apk/debug/app-debug.apk downloads/kidguard-voice.apk
+
+4. Run `docker compose up --build` to serve the Web Demo and APK download at http://localhost:3000.

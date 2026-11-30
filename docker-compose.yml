@@ -1,0 +1,16 @@
+# docker compose up --build starts everything
+services:
+  kidguard-voice:
+    image: nginx:alpine
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./styles.css:/usr/share/nginx/html/styles.css:ro
+      - ./manifest.json:/usr/share/nginx/html/manifest.json:ro
+      - ./sw.js:/usr/share/nginx/html/sw.js:ro
+      - ./js:/usr/share/nginx/html/js:ro
+      - ./icons:/usr/share/nginx/html/icons:ro
+      - ./downloads:/usr/share/nginx/html/downloads:ro
+    restart: unless-stopped

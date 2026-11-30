@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KidGuard Voice</string>
+    <string name="tab_parent">Parent</string>
+    <string name="tab_child">Child</string>
+    <string name="tab_settings">Settings</string>
+</resources>

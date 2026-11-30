@@ -1,0 +1,12 @@
+{
+  "name": "kidguard-voice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Voice-first parental screen-time guardian prototype (static PWA + native Android)",
+  "scripts": {
+    "dev": "node --input-type=commonjs -e \"const http=require('http'),fs=require('fs'),path=require('path');const root=process.cwd(),mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'application/javascript; charset=utf-8','.mjs':'application/javascript; charset=utf-8','.json':'application/manifest+json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.txt':'text/plain; charset=utf-8','.apk':'application/vnd.android.package-archive'};http.createServer((req,res)=>{const urlPath=(req.url||'/').split('?')[0];let rel=urlPath==='/'?'/index.html':urlPath;try{rel=decodeURIComponent(rel);}catch{}const full=path.resolve(root,'.'+rel);if(!full.startsWith(root)){res.writeHead(403);return res.end('Forbidden');}fs.stat(full,(err,st)=>{if(err||!st.isFile()){if(!rel.startsWith('/downloads/')&&!path.extname(rel)){const idx=path.join(root,'index.html');res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});return fs.createReadStream(idx).pipe(res);}res.writeHead(404);return res.end('Not found');}const ext=path.extname(full).toLowerCase();const hdr={'Content-Type':mime[ext]||'application/octet-stream'};if(rel==='/sw.js')hdr['Service-Worker-Allowed']='/';res.writeHead(200,hdr);fs.createReadStream(full).pipe(res);});}).listen(Number(process.env.PORT)||3000,'0.0.0.0',()=>console.log('KidGuard Voice static server listening on 3000'));\"",
+    "start": "npm run dev",
+    "test": "node --test js/logic.test.mjs"
+  }
+}
